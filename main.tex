@@ -1,0 +1,745 @@
+\documentclass[11pt,a4paper,final]{article} 
+\usepackage[english, russian]{babel}
+\usepackage[final]{pdfpages}
+\usepackage{textcomp,enumitem}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{fancyhdr}
+\usepackage{upgreek}
+\usepackage{tipa}
+\usepackage{tikz}
+\usepackage{graphics}
+\usepackage{pgfplots}
+\usepackage{indentfirst}
+\usepackage[unicode, pdftex, colorlinks, urlcolor=blue]{hyperref}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc} 
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm,bindingo ffset=0cm, 
+%showframe
+]{geometry}
+\usepackage{amsmath,amssymb,cmap,pgfplots,pgfplotstable}
+
+\usetikzlibrary{arrows,calc,intersections}
+\addto\captionsrussian{\def\refname{}}
+\pgfplotsset{compat=newest}
+\pgfplotsset{compat=1.9}
+\linespread{1.5}
+\pagestyle{plain}
+\begin{document}
+	%\thispagestyle{empty}
+	\begin{center}
+	{\large МИНОБРНАУКИ РОССИИ}
+	\par
+	\vspace{8pt}
+	{\large ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ}
+	\vspace{7pt} 
+	{\large ВЫСШЕГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ}
+	
+	\vspace{3pt} 
+	{\Large \bf <<САНКТ-ПЕТЕРБУРГСКИЙ ПОЛИТЕХНИЧЕСКИЙ УНИВЕРСИТЕТ ПЕТРА ВЕЛИКОГО>>}
+	
+	\vspace{1pt}
+	{\Large Институт Компьютерных наук и технологий}
+
+	\vspace{10pt} 
+	{\Large Направление 02.03.01 Математика и компьютерные науки}
+	
+	\vspace{75pt} 
+	{\large ОТЧЕТ}
+		{\large }\\
+	
+	\vspace{2pt}
+	{\large О ВЫПОЛНЕНИИ ПРАКТИЧЕСКИХ РАБОТ №1 И №2}
+	
+	\vspace{10pt}
+	{\Huge \bf Работа с инструментом компьютерной верстки \LaTeX}
+	\end{center}
+
+\vspace{110pt} 
+\hspace{1cm}
+{\large Обучающийся: \ \ \ \underline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\hspace {2cm} Санько Всеволод Вадимович} 
+
+\vspace{10pt} 
+\hspace{1cm}
+{\large Руководитель: \ \ \ \underline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ } 
+ \hspace {2.25cm} Попов Сергей Геннадьевич}
+
+\vspace{40pt} 
+\begin{flushright}
+	{<<\underline{\ \ \ \ \ \ \ \ }>>\underline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+    20\underline{\ \ \ \ \ }г.}
+\end{flushright}
+
+	\vspace{120pt} 
+	\begin{center}
+	{\large Санкт-Петербург, 2022}
+	\end{center}
+
+\newpage
+\begin{center}
+		{\large {\bf Аннотация }}\vspace{2mm}\\ 
+\end{center}
+    
+\par
+    Было выполнено две работы, сутью которых было точное воспроизведение двух листов в виде кода написанного при помощи
+	системы компьютерной верстки \TeX. Работа представляет из себя два точно воспроизведенных листа написанных с использованием макропакета 
+	\LaTeX. 
+
+\newpage
+\tableofcontents
+
+\newpage
+\section*{Введение}
+    \addcontentsline{toc}{section}{Введение}
+    \TeX \ —  это язык форматирования полиграфических документов, созданный профессором Станфордского университета
+    США Дональдом Кнутом.
+
+    Тексты создаваемые в \LaTeX \ могут содержать математические формулы, таблицы и графические изображения.
+    \LaTeX \ - термин, который относится только к языку разметки, он не является текстовым редактором. Для того, 
+    чтобы создать документ, файл tex должен быть написан в каком либо из текстовых редакторов.
+
+\newpage
+\section {Выбор среды}
+     Началом работы можно считать выбор среды. Для выполнения работы прмшлось познакомится с четырмя разными средами.
+ 
+     1. \href {https://miktex.org/download/ctan/systems/win32/miktex/setup/windows-x64/basic-miktex-22.10-x64.exe}{MiKTeX}. MiKTeX — открытый дистрибутив TeX для платформы Windows.
+
+    2. \href {https://github.com/texstudio-org/texstudio/releases/download/4.4.1/texstudio-4.4.1-win-qt6.exe}{TeXstudio}. TeXstudio — кросс-платформенный редактор \LaTeX \ с открытым кодом, подобный Texmaker. 
+    TeXstudio является интегрированной средой для создания \LaTeX \ документов.
+
+    3. Основная работа была выполненая при помощи сайта www.overleaf.com.
+    \href {https://ru.overleaf.com/}{Overleaf} - онлайн-редактор  редактор 
+    \LaTeX \ с открытым кодом, является интегрированной средой для создания \LaTeX \ документов и включает такие 
+    возможности, как интерактивная система проверки правописания, подсветка синтаксиса.
+
+    4. \href{https://code.visualstudio.com/Download}{Visual Studio Code}. Visual Studio Code — редактор исходного кода, разработанный Microsoft для Windows, Linux и 
+    macOS. Позиционируется как «лёгкий» редактор кода для кроссплатформенной разработки веб- и облачных приложений. При 
+    помощи редактора Visual Studio Code и установленного в студию плагина \LaTeX \ Workshop и среды TeXLive мы можем 
+	просто и быстро настроить среду \LaTeX .
+\newpage
+\section {Постановка задач}
+    Цель: Точное воспроизведение двух страниц при помощи \LaTeX \ , а также написание отчета о проделанной работе.
+
+    Задачи, которые необходимо выполнить.
+
+    1. Определить время выполнения работы. 
+
+    2. Изучения необходимой литературы, необходимой для выполнения работы.
+
+    3. Написание текста и различных формул.
+
+    4. Создание определённых графиков.
+    
+    5. Устранение недоточетов.
+
+    6. Написание отчета о проделанной работе.
+\newpage
+\section {Ход выполнения работы}
+
+    
+        \subsection{Ознокомление с проектом}
+
+        Первое с чего нужно начать -- это ознакомление с проектом, а именно: определить уровень сложности и 
+        предположительное время, которое необходимо потратить на его выполнение.
+
+        \subsection{Изучение материала для предстоящей работы}
+
+        Освоение команд, их особенностей занимает достаточно много времени для тех, кто только окунулся в среду \TeX .
+		Одним из важнейших особенностей \LaTeX \  является огромное разнообразие различных команд и возможностей. Существуют 
+		свободно распространяемые дополнительные пакеты для многих типографских задач, не поддерживаемых напрямую базовым 
+		\LaTeX.
+
+        \subsection{Набор текста и формул в \LaTeX}
+
+        Набор текста является самой простой задачей из всех, поскольку выполнение этой задачи не требует особых знаний и 
+		навыков, а также работу могут упростить различные сторонние приложения, которые позволяют остканировать любой 
+		текст за несколько мнгновений, что очень удобно при работе с проектами, которые содержат много текста.
+		\par
+		Набор формул уже немного сложнее, так как занимает больше времени и требует знание набора математических формул
+		в \LaTeX \ . Однако стоит отметить, что набор математических формул в \LaTeX \ одно из сильнейших его преимуществ,
+		 так как изначально он был задуман для написания формул.
+
+    \vspace{-5pt}
+    \begin{center}
+        \textit{Пример математического выражения :}
+    \end{center}
+
+    \vspace{-0.5cm}\hspace{1.5cm}
+    \begin{displaymath}
+		\displaystyle\int_{0}^{\pi} \displaystyle\frac{x\hspace{1pt}dx\hspace{2pt}}{\hspace{-3pt}1 -\sin x} =
+		\hspace{2pt}\Big(\frac \pi 2 \Big)\hspace{1pt}^{3x} \hspace{2pt}+ \hspace{2pt} 66 \hspace{2pt}\Bigg\{\frac e 8 \hspace{-1pt} - \sum\limits_{k=1}^{\infty} 
+	    \frac {1} {3^{2k-1}(e+2k)} \hspace{2pt} \hspace{0.5pt}(4\pi)\hspace{2pt} \Bigg\}
+    \end{displaymath}
+
+    \setlength{\leftskip}{0cm}
+    \subsection{Построение графиков}
+
+    Как оказалось самой трудоемкой работой стало построение графиков. Огромное разнообразия пакетов, перечисленных в \cite{tobotras} и \cite{lvovsky} сбивают с толку, наличие кривых и редковстречающихся элементов может сильно усложнить процесс. Стоит 
+	отметить расположение графика на документе. Рассчет и измерения его расположения является очень крапотливой работой, 
+	которая требует предельной точности и аккуратности.
+
+
+\newpage
+
+
+\begin{center}
+	\textit{Пример криволинейного графика приведен в Рис.1:}
+ \end{center}
+ 
+ \begin{verbatim}
+ \begin{tikzpicture}
+	 \begin{axis}[
+		 xlabel={$x$},
+		 ylabel={$\tg x$},  
+		 axis lines=middle,
+		 ymax = 10,
+		 ymin = -10,
+		 enlargelimits=true,
+		 xmin=-4*pi/2,
+		 xmax=4*pi/2,
+		 restrict y to domain=-20:20,
+		 xtick=\empty,                               Рис.1 График тангенса
+		 ytick=\empty,
+	 ]
+	 
+	 \addplot[blue!50,domain={-4*pi/2:4*pi/2}, samples=1000] {tan(deg(x))};
+		 
+	 \pgfplotsinvokeforeach{-2,-1,...,2}{%
+		 \draw[dashed, black!20] 
+			 ({{pi/2+pi*#1},0} |- {rel axis cs:0,0}) 
+			 -- ({{pi/2+pi*#1},0}|-{rel axis cs:0,1});
+	 }
+	 
+	 \end{axis}
+	 \end{tikzpicture}
+  \end{verbatim}
+
+
+  \hspace{2cm}
+  \vspace{-18cm}
+  \begin{figure}[h!]
+  \centering
+  \hspace{5.5cm}
+  \begin{tikzpicture}
+	 \begin{axis}[
+		 xlabel={$x$},
+		 ylabel={$\tg x$},  
+		 axis lines=middle,
+		 ymax = 10,
+		 ymin = -10,
+		 enlargelimits=true,
+		 xmin=-4*pi/2,
+		 xmax=4*pi/2,
+		 restrict y to domain=-20:20,
+		 xtick=\empty,
+		 ytick=\empty,
+	 ]
+	 
+	 \addplot[blue!50,domain={-4*pi/2:4*pi/2}, samples=1000] {tan(deg(x))};
+		 
+	 \pgfplotsinvokeforeach{-2,-1,...,2}{%
+		 \draw[dashed, black!20] 
+			 ({{pi/2+pi*#1},0} |- {rel axis cs:0,0}) 
+			 -- ({{pi/2+pi*#1},0}|-{rel axis cs:0,1});
+	 }
+
+	 
+	 \end{axis}
+       %{\centering Рис.1}	 
+  \end{tikzpicture}
+       % \hspace{5.5cm} Рис.1
+      \end{figure}
+       %\hspace{8cm}\vspace{-3cm} Рис.1
+       
+    
+  
+ \newpage
+   \vspace{18cm}
+   \begin{center}
+	\textit{Другой пример криволинейного графика представлен на Рис.2:}
+ \end{center}
+  \vspace{0.5cm}
+  \begin{verbatim}
+	 \begin{tikzpicture}
+	 \begin{axis}[
+		 title = Exponenta
+		 minor tick num = 2
+	 ]
+	 \addplot[blue] {e^x};
+	 \end{axis}
+	 \end{tikzpicture}
+ \end{verbatim}
+ \vspace{-7cm}\hspace{8.5cm}
+ \begin{tikzpicture}
+	 \begin{axis}[
+		 title = Exponenta,
+		 xlabel = {Рис.2 График Экспоненты},
+		% ylabel = {$y$},
+		 minor tick num = 2
+	 ]
+	 \addplot[blue] {e^x};
+	 \end{axis}
+	 \end{tikzpicture}	
+ 
+ 
+\newpage
+
+\section{Возникшие проблемы и пути их решения}
+    \subsection{Расположение строк}
+
+	Довольно сложной в решении проблемы стало изменения расстояние между строками, решение было найдено в источниках \cite{voroncov05} и \cite{lvovsky03}. В работе № 1 пришлось 
+	собственноручно рассчитывать расстояние буквально для каждой строки. В среднем расстояние уменьшалось или 
+	увеличивалось примерно на 0.5 миллиметра. 
+    \par
+	Также в ходе работы над проектом № 2 пришлось прописывать конец строки для каждой строки при помощи команды 
+	$\setminus$linebreak и ровнять пробелы при помощи $\setminus$hspace. 
+	
+	\subsection{Построение графика}
+
+	Самой сложной задачей в проделанной работе было построение графиков из работы № 2. Сложность заключалась в наличии 
+	огромного множества повторяющихся элементов, расположение которых было довольно сложно измерить. Однако немного 
+	потренировавшись это стало занимать все меньше и меньше времени. Главной проблемой стало построение кривой,
+	поскольку ни один из найденных вариантов не подходил. Среди попыток воспроизвести кривую можно отметить наиболее 
+	приближенные к необходимой:
+
+	\vspace{7pt}
+    \setlength{\leftskip}{1cm}
+    1) $\setminus$draw[..] plot[..] coordinates {(..)(..)(..)} - построение кривой путем соеденения малых прямых отрезков
+	 (прямая на каждый миллиметр);
+
+    \vspace{7pt}
+    \setlength{\leftskip}{1cm}
+    2) $\setminus$draw[..] (..) grid (..) - уравнение параболы в \TeX ;
+
+    \vspace{7pt}
+    \setlength{\leftskip}{1cm}
+
+    3) $\setminus$draw (..) circle (..) - написать часть окружности;
+
+	\vspace{7pt}
+    \setlength{\leftskip}{1cm}
+
+    4) $\setminus$draw[..] (..) arc (..:..:..). - уравнение дуги;
+
+	\vspace{7pt}
+    \setlength{\leftskip}{1cm}
+
+    5) $\setminus$draww[..] (..,..) to [out=.., in=..] (..,..) - уравнение кривой, в которой вы указываем угол наклона 
+	входа и выхода кривой;
+
+	\vspace{7pt}
+    \setlength{\leftskip}{1cm}
+
+    6)$\setminus$clip (..,..) rectangle (..,..);
+	  $\setminus$draw[..] (..,..) .. controls (..,..) - кривая с указанием координат точек перегиба;
+	
+	\vspace{7pt}
+    \setlength{\leftskip}{1cm}
+  
+	7) $\setminus$draw[..] plot ($\setminus$x, {$\setminus$x*$\setminus$x}) - уравнение параболы построенное при помощи
+	 математического уровнения;
+
+	\vspace{7pt}
+    \setlength{\leftskip}{1cm}
+  
+	8) $\setminus$draw[..] plot ($\setminus$x, {ln($\setminus$x)+..}) - математически заданное уравнение логарифма;
+
+	\vspace{7pt}
+    \setlength{\leftskip}{1cm}
+  
+	9) $\setminus$draw (..,..) ellipse (.. and ..) - уравнение окружности.
+
+	
+    \vspace{5cm}
+    \begin{center}
+        \textit{Пример одной из возможных кривых представлен на Рис.3:}
+    \end{center}
+
+    \vspace{30pt}\hspace{4.2cm}
+    \begin{tikzpicture}[>=latex]
+        \draw [thin, ->] (-3,-1.4) -- (2.3,-1.4);
+        \draw[ultra thick] (1,-0.4) arc (80:160:3.5);
+    \end{tikzpicture}
+    \hspace{-4.5cm}\caption{Рис.3 График прямой}
+    
+\vspace{100pt}
+\begin{verbatim}
+    \begin{tikzpicture}[>=latex]
+        \draw [thin, ->] (-3,-1.4) -- (2.3,-1.4);
+        \draw[ultra thick] (1,-0.4) arc (80:160:3.5);
+    \end{tikzpicture}
+\end{verbatim}
+
+
+\newpage
+\section* {Заключение}
+\addcontentsline{toc}{section}{Заключение}
+
+    В результате работы поставленные задачи были выполнены, две страницы полностью воспроизведены.
+    В ходе выполнения работ было изучено большое количество команд языка, особенностей, а также различные функции \LaTeX.
+    \par
+    На практическую работу № 1, было потрачено около 4-х часов работы, сама работа включает
+	в себя 184 строк с различными функциями и командами и весит 4КБ. На 2-ю около 14-ти, из-за сложности
+    постраения графиков и состоит из 144 строк с различными функциями и командами и весит 2КБ.
+
+
+\newpage
+\cleardoublepage
+\section* {Список источников}
+\addcontentsline{toc}{section}{Список источников}
+\vspace{-1.1cm}
+\begin{thebibliography}{9}
+		
+	\bibitem{lvovsky03}
+	 С. М. Львовский << Набор и вёрстка в системе \LaTeX \ >> (2003) \\
+	 \href {https://www.mccme.ru/free-books/llang/newllang.pdf}{https://www.mccme.ru/free-books/llang/newllang.pdf}
+	
+	\bibitem{voroncov05}
+	 К. В. Воронцов <<\LaTeX \ 2$\varepsilon$ в примерах>> (2005)\\
+	  \href {http://www.ccas.ru/voron/download/voron05latex.pdf}{http://www.ccas.ru/voron/download/voron05latex.pdf}
+	
+	\bibitem{tobotras}
+	 Б. Тоботрас <<Не очень краткое введение в \LaTeX \ 2$\varepsilon$>>\\
+	 \href{http://www.ccas.ru/voron/download/books/tex/oetiker99latex.pdf}{http://www.ccas.ru/voron/download/books/tex/oetiker99latex.pdf}
+	
+	\bibitem{lvovsky}
+	 С. М. Львовский <<\LaTeX : подробное описание>>\\
+	\href{https://cs.petrsu.ru/studies/llang.pdf}{https://cs.petrsu.ru/studies/llang.pdf}	
+\end{thebibliography}
+
+\newpage
+\section* {Приложение А. Набор формул}
+\addcontentsline{toc}{section}{Приложение А. Набор формул}
+
+\subsection* {A.1. Исходный лист}
+\addcontentsline{toc}{subsection}{A.1. Исходный лист}
+\begin{center}
+	\includegraphics[width=0.95\linewidth]{form.jpg}
+\end{center}
+
+
+\newpage
+\subsection* {A.2. Результат}
+\addcontentsline{toc}{subsection}{A.2. Результат}
+\begin{center}
+\includegraphics [page=1,scale=0.5]{}
+\end{center}
+
+\newpage
+\subsection* {А.3. Исходный код}
+\addcontentsline{toc}{subsection}{А.3. Исходный код}
+
+\begin{verbatim}
+
+\documentclass[10pt, a4paper]{article}
+\usepackage{fancyhdr}
+\usepackage[left=2.3cm, right=2.7cm, top=3cm, bottom=2cm]{geometry}
+\usepackage[russian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage{enumitem}
+  \fancyhead{} 
+  \fancyhead[RO]{
+       \textsf{\small \textbf {161}}
+       \vskip 4pt }
+ \fancyhead[CO]{
+       \hspace{4pt}
+       \textsf{\small{ Степени тригонометрических функций}}
+       \vskip 4pt}
+ \fancyhead[LO]{
+       \textsf{\small  {2.527}}
+       \vspace {4pt} 
+       \hrule height 1pt
+       \vskip 2pt \hrule height 1pt} 
+ \renewcommand \headrulewidth{0pt}\fancyfoot{}\pagestyle{fancy}
+ \setlist{leftmargin = 37pt, labelsep = 10pt, parsep = 2pt}
+ \setlist[enumerate]{align = left}
+ \setlength{\jot}{-1pt}
+\begin{document}
+\begin{enumerate}
+        \setcounter{enumi}{44}\item %45
+$\begin{aligned}
+\displaystyle\int\frac  {\cos x} {\sin^4 x} dx = -\frac  1 {3\sin^3x}
+\end{aligned}
+\vspace{-2.5pt}$
+        \item %46
+$\begin{aligned}
+\displaystyle\int\frac {\cos^2x} {\sin^4x} dx = -\frac 1 3 \ctg^3x
+\end{aligned}
+\vspace{-2.5pt}$
+        \item %47
+$\begin{aligned}
+\displaystyle\int\frac {\cos^3x} {\sin^4x} dx = \frac {1} {\sin x} - \frac {1} 
+{3\sin^3x}
+\end{aligned}
+\vspace{-2.4pt}$
+        \item %48
+$\begin{aligned}
+\displaystyle\int\frac {\cos^4x} {\sin^4x} dx = -\frac 1 3 \ctg^3x + \ctg x + x 
+\end{aligned}
+\vspace{-2.4pt}$
+        \item %49
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin x \cos x} = \ln \tg x
+\end{aligned}
+\vspace{-2.3pt}$
+        \item %50
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin x \cos^2x} = \frac 1 {\cos x} + \ln\tg{\frac x 2}
+\end{aligned}
+\vspace{-2.3pt}$
+        \item %51
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin x \cos^3x} = \frac 1 {2\cos^2x} +  \ln \tg x
+\end{aligned}
+\vspace{-2.3pt}$
+        \item %52
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin x \cos^4x} = \frac 1 {\cos x} + \frac 1 {3\cos^3x} 
++ \ln\tg{\frac x 2}
+\end{aligned}
+\vspace{-2.2pt}$
+        \item %53
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin^2x \cos x} = \ln \tg{\left( \frac \pi 4 + 
+\frac x 2 \right)} - \cosec x
+\end{aligned}
+\vspace{-2.2pt}$
+        \item %54
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin^2x \cos^2x} = -2\ctg2x
+\end{aligned}
+\vspace{-2.1pt}$
+        \item %55
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin^2x \cos^3x} = \left(  \frac 1 {2\cos^2x} - 
+\frac 3 2 \right) \frac 1 {\sin x} + \frac 3 2 \ln \tg \left( \frac \pi 4 + 
+\frac x 2 \right)
+\end{aligned}
+\vspace{-2pt}$
+
+        \item %56
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin^2x \cos^4x} = \frac 1 {3\sin x \cos^3x} - \frac 8 3 
+\ctg2x
+\end{aligned}
+\vspace{-2pt}$
+        \item %57
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin^3x \cos x} = - \frac 1 {2\sin^2x} + \ln \tgx
+\end{aligned}
+\vspace{-1.9pt}$
+        \item %58
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin^3x \cos^2x} = - \frac 1{\cos x} \left( \frac 1 
+{2\sin^2x} - \frac 3 2 \right) + \frac 3 2 \ln \tg {\frac x 2} 
+\end{aligned}
+\vspace{-1.9pt}$
+        \item %59
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin^3x \cos^3x} = - \frac {2\cos2x} {\sin^22x} + 2 \ln 
+\tg x
+\end{aligned}
+\vspace{-1.8pt}$
+        \item %60
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin^3x \cos^4x} = \frac 2 {\cos x} +  \frac 1 
+{3\cos^3x} - \frac {\cos x} {2\sin^2x} + \frac 5 2 \ln \tg \frac x 2 
+\end{aligned}
+\vspace{-1.8pt}$
+        \item %61
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin^4x \cos x} = - \frac 1 {\sin x} - \frac 1 
+{3\cos^3x} + \ln \tg \left( \frac x 2 + \frac \pi 4  \right) 
+\end{aligned}
+\vspace{-1.7pt}$
+        \item %62
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin^4x \cos^2x} = - \frac 1 {3\cos x \sin^3x} - 
+\frac 8 3 \ctg2x
+\end{aligned}
+\vspace{-1.7pt}$
+        \item %63
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin^4x \cos^3x} = - \frac 2 {\sin x} - \frac 1 
+{3\sin^3x} + \frac {\sinx} {2\cos^2x} + \frac 5 2 \ln \tg  \left( \frac x 2 +  
+\frac \pi 4  \right) 
+\end{aligned}
+\vspace{-1.6pt}$
+        \item %64
+$\begin{aligned}
+\displaystyle\int\frac {dx} {\sin^4x \cos^4 x} = -8\ctg2x - \frac 8 3 \ctg^32x
+\end{aligned}\vspace{-1.6pt}$
+\end{enumerate}
+\end{document}
+\end{verbatim}
+
+\newpage
+\section* {Приложение Б. Набор текста, векторная графика}
+\addcontentsline{toc}{section}{Приложение Б. Набор текста, векторная графика}
+
+
+\subsection* {Б.1. Исходный лист}
+\addcontentsline{toc}{subsection}{Б.1. Исходный лист}
+
+\begin{center}
+	\includegraphics[width=0.95\linewidth]{text_is.jpg}
+\end{center}
+
+
+\newpage
+\subsection* {Б.2. Результат}
+\addcontentsline{toc}{subsection}{Б.2. Результат}
+\begin{center}
+    \includegraphics [page=1,scale=0.5]{}
+\end{center}
+
+
+\newpage
+\subsection* {Б.3. Исходный код}
+\addcontentsline{toc}{subsection}{Б.3. Исходный код}
+
+\begin{verbatim}
+	\documentclass[10pt, a4paper    ]{article}
+	\usepackage{fancyhdr}
+	\usepackage[left=4.8cm, right=4.8cm, top=4cm, bottom=2cm]{geometry}
+	\usepackage[russian]{babel}
+	\usepackage[utf8]{inputenc}
+	\usepackage[T2A]{fontenc}
+	\usepackage{wrapfig}
+	\usepackage{tikz}
+	\usepackage{graphicx}
+	\usepackage{pgfplots}
+	\usepackage{float}
+	\usepackage[dvips]{graphicx}	
+	\fancyhead{} 
+	  \fancyhead[RO]{
+		   \textsf{\small  {[гл. XV}}
+		   \vskip 4pt 
+	}	
+	 \fancyhead[CO]{
+		   \hspace{4pt}
+		   \textsf{\footnotesize{ ДИФФЕРЕНЦИАЛЬНЫЕ УРАВНЕНИЯ}}
+		   \vskip 4pt
+	}
+	 \fancyhead[LO]{
+		   \vspace {20pt}\textsf{\small  {412}}		   
+	} 
+	 \renewcommand \headrulewidth{0pt} 
+	 \fancyfoot{}
+	 \pagestyle{fancy}
+	\begin{document}	
+	{ Итак \textit {уравнение} (13) \textit{задает на плоскости поле направлений}.
+ \linebreak С другой стороны, \textit{начальное условие} (14) \textit{задает на
+ плоскости точку\linebreak $M_0$ ($x_0$; $y_0$), через которую должна пройти искомая
+ интегральная\linebreak линия}. Геометрически ясно (рис. \ 284), что этим 
+ интегральная линия\linebreak полностью определяется. Другими словами, \textit
+ {уравнение} (13) \textit {при}\linebreak} 
+	\vspace{0cm}\begin{figure}[h!]
+	   % \begin{minipage}
+		   \vspace{-0.5cm}\hspace{6cm} \includegraphics[width=0.4\linewidth]{fck.jpg}
+		%\end{minipage}
+	\end{figure}
+	\hfill
+	\vspace{-5cm}\hspace{0cm}\begin{tikzpicture}[domain=0:4]	
+	  \draw[->] (-0.7,0) -- (3.3,0) node[below] {$x$};
+	  \draw[->] (0,-0.5) -- (0,2.9) node[left] {$y$};	
+	\put(45,43){\tiny{\textsl{$M(x;y)$}}};
+	\put(54,49){\tiny{\textsl{$\alpha$}}};
+	\put(11,-4){\tiny{\textsl{$\tg \alpha = f (x;y)$}}};
+	\draw [thin] (1.54,1.648) -- (2.1,1.648);
+	\draw [thin, ->] (1.9,1.648) -- (1.85,1.85);
+	\draw[thin]{(-0.3,-0.4)--(-0.05,0)};
+	\filldraw[color=black!90, fill=white!5] (-0.18,-0.2) circle (0.03cm);
+	\draw[thin]{(-0.43,-0.11)--(-0.2,0.3)};
+	\filldraw[color=black!90, fill=white!5] (-0.31,0.09) circle (0.03cm);
+	\draw[thin]{(-0.6,0.1)--(-0.5,0.6)};
+	\filldraw[color=black!90, fill=white!5] (-0.55,0.35) circle (0.03cm);
+	\draw[thin]{(-0.22,0.4)--(-0.19,0.85)};
+	\filldraw[color=black!90, fill=white!5] (-0.2,0.62) circle (0.03cm);
+	\draw[thin]{(-0.3,1)--(-0.07,1.42)};
+	\filldraw[color=black!90, fill=white!5] (-0.185,1.2) circle (0.03cm);
+	\draw[thin]{(-0.02,0.45)--(0.1,0.9)};
+	\filldraw[color=black!90, fill=white!5] (0.05,0.68) circle (0.03cm);
+	\draw[thin]{(0.15,0.25)--(0.38,0.65)};
+	\filldraw[color=black!90, fill=white!5] (0.263,0.45) circle (0.03cm);
+	\draw[thin]{(0.45,0.1)--(0.75,0.5)};
+	\filldraw[color=black!90, fill=white!5] (0.6,0.3) circle (0.03cm);
+	\draw[thin]{(0.9,0.1)--(1.3,0.4)};
+	\filldraw[color=black!90, fill=white!5] (1.1,0.25) circle (0.03cm);
+	\draw[thin]{(1.55,0.2)--(2,0.49)};
+	\filldraw[color=black!90, fill=white!5] (1.75,0.33) circle (0.03cm);
+	\draw[thin]{(0.15,1.2)--(0.5,1.58)};
+	\filldraw[color=black!90, fill=white!5] (0.32,1.38) circle (0.03cm);
+	\draw[thin]{(0.1,1.65)--(0.38,2)};
+	\filldraw[color=black!90, fill=white!5] (0.25,1.84) circle (0.03cm);
+	\draw[thin]{(0.45,1.1)--(0.8,1.43)};
+	\filldraw[color=black!90, fill=white!5] (0.62,1.26) circle (0.03cm);
+	\draw[thin]{(0.6,0.9)--(1.05,1.1)};
+	\filldraw[color=black!90, fill=white!5] (0.81,1) circle (0.03cm);
+	\draw[thin]{(0.8,0.7)--(1.3,0.9)};
+	\filldraw[color=black!90, fill=white!5] (1.05,0.8) circle (0.03cm);
+	\draw[thin]{(1.4,0.6)--(1.9,0.8)};
+	\filldraw[color=black!90, fill=white!5] (1.65,0.7) circle (0.03cm);
+	\draw[thin]{(2.25,0.54)--(2.75,0.7)};
+	\filldraw[color=black!90, fill=white!5] (2.5,0.62) circle (0.03cm);
+	\draw[thin]{(0.6,1.9)--(0.9,2.3)};
+	\filldraw[color=black!90, fill=white!5] (0.75,2.1) circle (0.03cm);
+	\draw[thin]{(1,1.8)--(1.35,2.15)};
+	\filldraw[color=black!90, fill=white!5] (1.17,1.97) circle (0.03cm);
+	\draw[thin]{(1.3,2.3)--(1.7,2.6)};
+	\filldraw[color=black!90, fill=white!5] (1.5,2.45) circle (0.03cm);
+	\draw[thin]{(1.55,2.05)--(1.95,2.35)};
+	\filldraw[color=black!90, fill=white!5] (1.75,2.2) circle (0.03cm);
+	\draw[thin]{(2,2)--(2.45,2.2)};
+	\filldraw[color=black!90, fill=white!5] (2.22,2.1) circle (0.03cm);
+	\draw[thin]{(2.36,1.9)--(2.85,2)};
+	\filldraw[color=black!90, fill=white!5] (2.6,1.945) circle (0.03cm);
+	\draw[thin]{(2.55,1.6)--(3.05,1.7)};
+	\filldraw[color=black!90, fill=white!5] (2.8,1.65) circle (0.03cm);
+	\draw[thin]{(2.8,1.25)--(3.3,1.35)};
+	\filldraw[color=black!90, fill=white!5] (3.05,1.3) circle (0.03cm);
+	\draw[thin]{(1.3,1.5)--(1.85,1.85)};
+	\filldraw[color=black!90, fill=white!5] (1.54,1.648) circle (0.03cm);	
+	\end{tikzpicture}
+	 \vspace{0.5cm}\hskip 0cm \put(-85,-6){\normalsize Рис. 283}	 
+	   {\noindent\textit{начальном условии} (14) \textit {имеет вполне определенное,
+    единственное ре-\linebreak шение}. Более подробное исследование, проведенное 
+    Коши, показало,\linebreak что для этого достаточно, чтобы в точке $M_0$ \textit
+    {функция $ f $ была не-\linebreak прерывна, а ее производная $\displaystyle\frac
+    {\partial f}{\partial y}$ --- конечна}. (Случаи нарушения ус-\linebreakловий этой
+    \textit {теоремы Коши} будут рассмотрены в п. 7.)} \par
+	   \vspace{0.3cm} {\footnotesize Приведенные рассуждения хорошо иллюстрируются на
+    известном опыте\linebreak
+	   с железными опилками, помещенными в магнитное поле. Сами опилки об-\linebreak
+    разуют поле направлений, а интегральными линиями этого поля служат так\linebreak
+    называемые магнитные силовые линии.	   
+	   } \par	   
+	   { Выясненный нами геометрический смысл уравнения (13) дает воз-\linebreak можность
+    приближенно графически строить интегральные линии это уравнения. Для этого надо
+    изобразить поле направлений по воз-\linebreakможности в большем числе точек 
+    плоскости, а затем строить линии,\linebreak руководствуясь этими направлениями.} 
+    \par
+	   {При построении поля на практике удобнее не выбирать произ-\linebreak вольно точки 
+    на плоскости, а строить \textit {изоклины}, т. е. линии, на ко-\linebreak торых 
+    поле направлено одинаково. Их уравнение получится, если\linebreak правую часть
+    уравнения (13) приравнять константе, т. е. написать\linebreak}
+	   \par
+	  {\hskip 4.3cm  $ f (x, y) = k,$}\\
+	  {\noindentгде $ k $ --- угловой коэффициент поля, отвечающи, данной изоклине.\ \ \
+   \linebreak }\\[-20pt]
+		 \par
+		 {\footnotesize Рассмотрим, например, уравнение  у$'$= х + у.
+		%\vspace{0.1cm}
+	   }\par
+		{\footnotesize Приравнивание правой части постоянным ---2, ---$\frac {3}{2}$, ---1,
+  ---$\frac {1}{2}$, 0, 1, 2\linebreak  дает изоклины, которые в данном примере 
+  являются прямыми линиями\linebreak
+	   ($ x + y = $ --- 2  и т. д.), изображенными на рис. 285. На каждой из этих изо-
+    \linebreak клин штрихами показано направление поля; чтобы найти это направление, 
+    мож-\linebreak 	   
+	   }\par   
+	\end{document}
+	\end{verbatim}
+
+\end{document}
